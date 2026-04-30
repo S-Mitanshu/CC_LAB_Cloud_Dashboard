@@ -1,0 +1,12 @@
+{
+  "name": "cloud-dashboard-root",
+  "version": "1.0.0",
+  "description": "Root scripts to run all services",
+  "scripts": {
+    "install:auth": "cd auth-server && npm install",
+    "start:auth":   "cd auth-server && npm run dev",
+    "start:app1":   "npx serve app1 -p 3001 --no-clipboard",
+    "start:app2":   "npx serve app2 -p 3002 --no-clipboard",
+    "dev": "echo \"Run each in a separate terminal: npm run start:auth | start:app1 | start:app2\""
+  }
+}

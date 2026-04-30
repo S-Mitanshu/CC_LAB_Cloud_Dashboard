@@ -1,0 +1,59 @@
+/* App2 — reuses App1 design tokens with a teal accent */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-base: #04100f;
+  --bg-surface: #071a18;
+  --bg-card: #0c2421;
+  --bg-card-hover: #102e2a;
+  --bg-input: #0a1f1d;
+
+  --accent-primary: #06b6d4;
+  --accent-secondary: #0891b2;
+  --accent-tertiary: #6c63ff;
+  --accent-success: #10b981;
+  --accent-danger: #ef4444;
+  --accent-warning: #f59e0b;
+
+  --text-primary: #e0fffe;
+  --text-secondary: #7ecdc8;
+  --text-muted: #3d7a75;
+
+  --border: rgba(6,182,212,0.15);
+  --border-hover: rgba(6,182,212,0.4);
+  --glow-primary: rgba(6,182,212,0.3);
+  --glow-strong: rgba(6,182,212,0.6);
+
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+  --radius-xl: 28px; --radius-full: 9999px;
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg-base); color: var(--text-primary); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+.gradient-text { background: linear-gradient(135deg, #67e8f9, #06b6d4, #6c63ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: var(--transition); text-decoration: none; }
+.btn-primary { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; width: 100%; padding: 14px; box-shadow: 0 4px 20px var(--glow-primary); }
+.btn-primary:hover { box-shadow: 0 6px 30px var(--glow-strong); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); padding: 10px 20px; }
+.btn-ghost:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card); }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; }
+.badge-primary { background: rgba(6,182,212,0.15); color: var(--accent-primary); border: 1px solid rgba(6,182,212,0.2); }
+.badge-success { background: rgba(16,185,129,0.12); color: var(--accent-success); border: 1px solid rgba(16,185,129,0.2); }
+.badge-purple  { background: rgba(108,99,255,0.12); color: var(--accent-tertiary); border: 1px solid rgba(108,99,255,0.2); }
+
+.spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+.hidden { display: none !important; }
+
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pulse    { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
